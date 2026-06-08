@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "description": "A $0 multi-agent LLM observability warehouse on BigQuery + Cloudflare Workers",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akim136/jason.git"
+  },
+  "homepage": "https://github.com/akim136/jason#readme",
   "packageManager": "pnpm@10.13.1",
   "engines": {
     "node": ">=22"
