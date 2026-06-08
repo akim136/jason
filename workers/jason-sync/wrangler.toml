@@ -1,0 +1,28 @@
+# jason-sync: nightly D1 to BigQuery sync + transform.
+# Trigger it on a schedule with either a Cloudflare cron ([triggers] crons = ["0 7 * * *"])
+# or, if you are at the free-plan 5-cron limit, GitHub Actions hitting POST /sync (see
+# .github/workflows/sync.yml).
+name = "jason-sync"
+main = "src/index.ts"
+compatibility_date = "2026-05-15"
+
+# One [[d1_databases]] block per agent. Fill in your real D1 database id.
+[[d1_databases]]
+binding = "AGENT_DB"
+database_name = "example-agent-prod"
+database_id = "<D1_DATABASE_ID>"
+
+# KV for high-watermark tracking + cached mart slices (namespace: jason-warehouse).
+[[kv_namespaces]]
+binding = "JASON_KV"
+id = "<KV_NAMESPACE_ID>"
+
+[vars]
+GCP_PROJECT_ID = "<GCP_PROJECT_ID>"
+JASON_ENV = "production"
+
+# Secrets (set via `wrangler secret put`, never in this file):
+#   GCP_SERVICE_ACCOUNT_KEY  full JSON of your service-account key
+#   JASON_HASH_SALT          32-byte hex (openssl rand -hex 32); same salt everywhere
+#   SLACK_WEBHOOK_URL        failure-alert channel (optional; alerts no-op if unset)
+#   SYNC_TRIGGER_TOKEN       bearer token the GitHub Actions trigger must present

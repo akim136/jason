@@ -1,0 +1,13 @@
+# jason-dashboard: serves the dashboard from KV. No BigQuery access; it reads the cached mart
+# slices (mart:cost_economics, mart:quality, mart:incidents) that jason-sync writes to JASON_KV.
+name = "jason-dashboard"
+main = "src/index.ts"
+compatibility_date = "2026-05-15"
+
+# Same KV namespace jason-sync writes to (holds both sync watermarks and cached mart slices).
+[[kv_namespaces]]
+binding = "JASON_KV"
+id = "<KV_NAMESPACE_ID>"
+
+# Secret (wrangler secret put):
+#   DASHBOARD_TOKEN  bearer/query token required to view the dashboard

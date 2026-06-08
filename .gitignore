@@ -1,0 +1,24 @@
+# Secrets and credentials (never commit)
+.env
+.env.*
+!.env.example
+*-key.json
+*-keyfile.json
+service-account*.json
+secrets/
+.secrets/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Cloudflare / wrangler local state
+.wrangler/
+.dev.vars
+
+# OS / editor
+.DS_Store
+*.log

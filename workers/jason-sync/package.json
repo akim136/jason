@@ -1,0 +1,20 @@
+{
+  "name": "@jason/sync-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nightly Cloudflare Worker that syncs agent D1 databases into BigQuery",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@jason/client": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250515.0",
+    "wrangler": "^4.84.0"
+  }
+}
